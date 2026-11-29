@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Task 6.1 - SVG Text Art</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 20px;
+            text-align: center;
+        }
+        svg {
+            background-color: #ffffff;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: block;
+            margin: 20px auto;
+        }
+        text {
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Learning Task 6.1: SVG Text Art</h2>
+
+    <svg width="900" height="780" viewBox="0 0 900 780" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <path id="heartLeft" d="M 450,680 C 180,500 100,250 260,150 C 350,95 430,160 450,230" fill="none" />
+            
+            <path id="heartRight" d="M 450,230 C 470,160 550,95 640,150 C 800,250 720,500 450,680" fill="none" />
+            
+            <path id="wave1" d="M 240,280 Q 450,220 660,280" fill="none" />
+            
+            <path id="wave2" d="M 260,360 Q 450,310 640,360" fill="none" />
+            
+            <path id="wave3" d="M 300,440 Q 450,400 600,440" fill="none" />
+            
+            <path id="wave4" d="M 350,520 Q 450,490 550,520" fill="none" />
+        </defs>
+
+        <text font-size="22" fill="#e63946" letter-spacing="2">
+            <textPath href="#heartLeft" startOffset="3%">
+                "Where there is love there is life, and every beat carries a story of hope,
+            </textPath>
+        </text>
+
+        <text font-size="22" fill="#d62828" letter-spacing="2">
+            <textPath href="#heartRight" startOffset="3%">
+                kindness, and endless devotion that time can never fade away." — Mahatma Gandhi
+            </textPath>
+        </text>
+
+        <text font-size="28" fill="#f77f00" text-anchor="middle">
+            <textPath href="#wave1" startOffset="50%">
+                LOVE IS THE BRIDGE
+            </textPath>
+        </text>
+
+        <text font-size="24" fill="#fcbf49" text-anchor="middle">
+            <textPath href="#wave2" startOffset="50%">
+                BETWEEN TWO HEARTS
+            </textPath>
+        </text>
+
+        <text font-size="22" fill="#e63946" text-anchor="middle">
+            <textPath href="#wave3" startOffset="50%">
+                AND THE LIGHT
+            </textPath>
+        </text>
+
+        <text font-size="20" fill="#9b2226" text-anchor="middle">
+            <textPath href="#wave4" startOffset="50%">
+                OF LIFE
+            </textPath>
+        </text>
+    </svg>
+
+</body>
+</html>
