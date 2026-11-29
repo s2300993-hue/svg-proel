@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Task 6.2 - SVG Animated Object</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 20px;
+            text-align: center;
+        }
+        svg {
+            background-color: #1e293b;
+            border: 3px solid #cbd5e1;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            display: block;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Learning Task 6.2: SVG Animated Object</h2>
+
+    <svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <g>
+            <animateTransform 
+                attributeName="transform" 
+                type="translate" 
+                values="0,8; 0,-8; 0,8" 
+                dur="2s" 
+                repeatCount="indefinite" />
+
+            <polygon points="135,205 150,255 165,205" fill="#f97316">
+                <animate 
+                    attributeName="points" 
+                    values="135,205 150,245 165,205; 130,205 150,270 170,205; 135,205 150,245 165,205" 
+                    dur="0.4s" 
+                    repeatCount="indefinite" />
+                <animate 
+                    attributeName="fill" 
+                    values="#f97316;#facc15;#f97316" 
+                    dur="0.4s" 
+                    repeatCount="indefinite" />
+            </polygon>
+
+            <polygon points="120,165 95,205 120,200" fill="#ef4444" />
+            <polygon points="180,165 205,205 180,200" fill="#ef4444" />
+
+            <rect x="132" y="195" width="36" height="10" rx="2" fill="#64748b" />
+
+            <path d="M 150,55 C 120,100 120,155 120,195 L 180,195 C 180,155 180,100 150,55 Z" fill="#f8fafc" />
+
+            <path d="M 150,55 C 138,73 132,88 128,100 L 172,100 C 168,88 162,73 150,55 Z" fill="#ef4444" />
+
+            <circle cx="150" cy="135" r="18" fill="#38bdf8" stroke="#94a3b8" stroke-width="4" />
+            <circle cx="144" cy="129" r="5" fill="#e0f2fe" />
+        </g>
+
+        <circle cx="55" cy="65" r="3" fill="#fef08a">
+            <animate attributeName="opacity" values="1;0.2;1" dur="1.5s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="245" cy="95" r="4" fill="#fef08a">
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="65" cy="230" r="3.5" fill="#fef08a">
+            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="235" cy="215" r="2.5" fill="#fef08a">
+            <animate attributeName="opacity" values="1;0.1;1" dur="1.3s" repeatCount="indefinite" />
+        </circle>
+    </svg>
+
+</body>
+</html>
