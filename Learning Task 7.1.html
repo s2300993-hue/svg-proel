@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Task 7.1 - HTML5 Canvas Graphical Arts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 20px;
+            text-align: center;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 960px;
+            margin: 20px auto;
+        }
+        .art-card {
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            width: 200px;
+        }
+        canvas {
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            display: block;
+            background-color: #ffffff;
+        }
+        p {
+            font-size: 13px;
+            font-weight: bold;
+            margin: 10px 0 0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Learning Task 7.1: HTML5 Canvas Graphical Arts</h2>
+
+    <div class="gallery">
+        <div class="art-card">
+            <canvas id="c1" width="200" height="200"></canvas>
+            <p>1. Sunny Sky</p>
+        </div>
+        <div class="art-card">
+            <canvas id="c2" width="200" height="200"></canvas>
+            <p>2. Sailboat</p>
+        </div>
+        <div class="art-card">
+            <canvas id="c3" width="200" height="200"></canvas>
+            <p>3. Little House</p>
+        </div>
+        <div class="art-card">
+            <canvas id="c4" width="200" height="200"></canvas>
+            <p>4. Watermelon Slice</p>
+        </div>
+        <div class="art-card">
+            <canvas id="c5" width="200" height="200"></canvas>
+            <p>5. Pine Tree</p>
+        </div>
+        <div class="art-card">
+            <canvas id="c6" width="200" height="200"></canvas>
+            <p>6. Ice Cream Cone</p>
+        </div>
+        <div class="art-card">
+            <canvas id="c7" width="200" height="200"></canvas>
+            <p>7. Night Crescent</p>
+        </div>
+        <div class="art-card">
+            <canvas id="c8" width="200" height="200"></canvas>
+            <p>8. Hot Air Balloon</p>
+        </div>
+    </div>
+
+    <script>
+        const ctx1 = document.getElementById('c1').getContext('2d');
+        ctx1.fillStyle = '#bae6fd';
+        ctx1.fillRect(0, 0, 200, 200);
+        ctx1.strokeStyle = '#f59e0b';
+        ctx1.lineWidth = 4;
+        for (let i = 0; i < 8; i++) {
+            const angle = (i * Math.PI) / 4;
+            ctx1.beginPath();
+            ctx1.moveTo(100 + Math.cos(angle) * 45, 90 + Math.sin(angle) * 45);
+            ctx1.lineTo(100 + Math.cos(angle) * 65, 90 + Math.sin(angle) * 65);
+            ctx1.stroke();
+        }
+        ctx1.fillStyle = '#facc15';
+        ctx1.beginPath();
+        ctx1.arc(100, 90, 35, 0, Math.PI * 2);
+        ctx1.fill();
+        ctx1.fillStyle = '#ffffff';
+        ctx1.beginPath();
+        ctx1.arc(75, 130, 20, 0, Math.PI * 2);
+        ctx1.arc(100, 125, 25, 0, Math.PI * 2);
+        ctx1.arc(125, 130, 20, 0, Math.PI * 2);
+        ctx1.fill();
+
+        const ctx2 = document.getElementById('c2').getContext('2d');
+        ctx2.fillStyle = '#38bdf8';
+        ctx2.fillRect(0, 145, 200, 55);
+        ctx2.fillStyle = '#78350f';
+        ctx2.fillRect(97, 40, 6, 100);
+        ctx2.fillStyle = '#f43f5e';
+        ctx2.beginPath();
+        ctx2.moveTo(100, 45);
+        ctx2.lineTo(155, 125);
+        ctx2.lineTo(100, 125);
+        ctx2.closePath();
+        ctx2.fill();
+        ctx2.fillStyle = '#fbbf24';
+        ctx2.beginPath();
+        ctx2.moveTo(95, 60);
+        ctx2.lineTo(50, 125);
+        ctx2.lineTo(95, 125);
+        ctx2.closePath();
+        ctx2.fill();
+        ctx2.fillStyle = '#92400e';
+        ctx2.beginPath();
+        ctx2.moveTo(40, 135);
+        ctx2.lineTo(160, 135);
+        ctx2.lineTo(140, 165);
+        ctx2.lineTo(60, 165);
+        ctx2.closePath();
+        ctx2.fill();
+
+        const ctx3 = document.getElementById('c3').getContext('2d');
+        ctx3.fillStyle = '#86efac';
+        ctx3.fillRect(0, 165, 200, 35);
+        ctx3.fillStyle = '#fde68a';
+        ctx3.fillRect(50, 95, 100, 70);
+        ctx3.fillStyle = '#dc2626';
+        ctx3.beginPath();
+        ctx3.moveTo(40, 95);
+        ctx3.lineTo(100, 45);
+        ctx3.lineTo(160, 95);
+        ctx3.closePath();
+        ctx3.fill();
+        ctx3.fillStyle = '#78350f';
+        ctx3.fillRect(88, 120, 24, 45);
+        ctx3.fillStyle = '#38bdf8';
+        ctx3.fillRect(62, 110, 18, 18);
+        ctx3.fillRect(120, 110, 18, 18);
+
+        const ctx4 = document.getElementById('c4').getContext('2d');
+        ctx4.fillStyle = '#16a34a';
+        ctx4.beginPath();
+        ctx4.arc(100, 75, 75, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx4.lineTo(100, 75);
+        ctx4.closePath();
+        ctx4.fill();
+        ctx4.fillStyle = '#dcfce7';
+        ctx4.beginPath();
+        ctx4.arc(100, 75, 66, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx4.lineTo(100, 75);
+        ctx4.closePath();
+        ctx4.fill();
+        ctx4.fillStyle = '#f43f5e';
+        ctx4.beginPath();
+        ctx4.arc(100, 75, 60, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx4.lineTo(100, 75);
+        ctx4.closePath();
+        ctx4.fill();
+        ctx4.fillStyle = '#1e293b';
+        const seeds = [[85, 105], [100, 115], [115, 105], [92, 125], [108, 125]];
+        seeds.forEach(([x, y]) => {
+            ctx4.beginPath();
+            ctx4.arc(x, y, 2.5, 0, Math.PI * 2);
+            ctx4.fill();
+        });
+
+        const ctx5 = document.getElementById('c5').getContext('2d');
+        ctx5.fillStyle = '#78350f';
+        ctx5.fillRect(88, 145, 24, 30);
+        ctx5.fillStyle = '#15803d';
+        ctx5.beginPath();
+        ctx5.moveTo(100, 80);
+        ctx5.lineTo(45, 145);
+        ctx5.lineTo(155, 145);
+        ctx5.closePath();
+        ctx5.fill();
+        ctx5.fillStyle = '#16a34a';
+        ctx5.beginPath();
+        ctx5.moveTo(100, 55);
+        ctx5.lineTo(55, 115);
+        ctx5.lineTo(145, 115);
+        ctx5.closePath();
+        ctx5.fill();
+        ctx5.fillStyle = '#22c55e';
+        ctx5.beginPath();
+        ctx5.moveTo(100, 30);
+        ctx5.lineTo(65, 85);
+        ctx5.lineTo(135, 85);
+        ctx5.closePath();
+        ctx5.fill();
+
+        const ctx6 = document.getElementById('c6').getContext('2d');
+        ctx6.fillStyle = '#d97706';
+        ctx6.beginPath();
+        ctx6.moveTo(70, 95);
+        ctx6.lineTo(130, 95);
+        ctx6.lineTo(100, 175);
+        ctx6.closePath();
+        ctx6.fill();
+        ctx6.fillStyle = '#f472b6';
+        ctx6.beginPath();
+        ctx6.arc(100, 82, 32, 0, Math.PI * 2);
+        ctx6.fill();
+        ctx6.fillStyle = '#fef3c7';
+        ctx6.beginPath();
+        ctx6.arc(100, 52, 24, 0, Math.PI * 2);
+        ctx6.fill();
+        ctx6.fillStyle = '#ef4444';
+        ctx6.beginPath();
+        ctx6.arc(100, 26, 7, 0, Math.PI * 2);
+        ctx6.fill();
+
+        const ctx7 = document.getElementById('c7').getContext('2d');
+        ctx7.fillStyle = '#1e1b4b';
+        ctx7.fillRect(0, 0, 200, 200);
+        ctx7.fillStyle = '#fde047';
+        ctx7.beginPath();
+        ctx7.arc(95, 100, 42, 0, Math.PI * 2);
+        ctx7.fill();
+        ctx7.fillStyle = '#1e1b4b';
+        ctx7.beginPath();
+        ctx7.arc(115, 90, 36, 0, Math.PI * 2);
+        ctx7.fill();
+        ctx7.fillStyle = '#ffffff';
+        const stars = [[45, 50], [155, 65], [145, 145], [55, 150], [105, 35]];
+        stars.forEach(([x, y]) => {
+            ctx7.beginPath();
+            ctx7.arc(x, y, 2.5, 0, Math.PI * 2);
+            ctx7.fill();
+        });
+
+        const ctx8 = document.getElementById('c8').getContext('2d');
+        ctx8.strokeStyle = '#64748b';
+        ctx8.lineWidth = 2;
+        ctx8.beginPath();
+        ctx8.moveTo(82, 115);
+        ctx8.lineTo(90, 145);
+        ctx8.moveTo(118, 115);
+        ctx8.lineTo(110, 145);
+        ctx8.stroke();
+        ctx8.fillStyle = '#92400e';
+        ctx8.fillRect(88, 145, 24, 20);
+        ctx8.fillStyle = '#ef4444';
+        ctx8.beginPath();
+        ctx8.arc(100, 75, 45, 0, Math.PI * 2);
+        ctx8.fill();
+        ctx8.fillStyle = '#facc15';
+        ctx8.beginPath();
+        ctx8.ellipse(100, 75, 22, 45, 0, 0, Math.PI * 2);
+        ctx8.fill();
+    </script>
+
+</body>
+</html>
